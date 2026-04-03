@@ -1,0 +1,20 @@
+.brand-ripple-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.brand-ripple-img {
+  width: 150vw;
+  height: auto;
+  opacity: 0.03;
+  object-fit: cover;
+}
