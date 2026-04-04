@@ -4,7 +4,10 @@ import { motion, AnimatePresence } from 'framer-motion'
 export default function StopMotionGallery({ images, interval = 200 }) {
   const [index, setIndex] = useState(0)
   const [isModalOpen, setModalOpen] = useState(false)
+  const [visibleCount, setVisibleCount] = useState(48)
+  const [selectedImage, setSelectedImage] = useState(null)
 
+  // ── Stop Motion Cycler ──
   useEffect(() => {
     if (!images || images.length === 0 || isModalOpen) return
     const id = setInterval(() => {
@@ -13,18 +16,22 @@ export default function StopMotionGallery({ images, interval = 200 }) {
     return () => clearInterval(id)
   }, [images, interval, isModalOpen])
 
+  // ── Body Scroll Lock ──
   useEffect(() => {
-    if (isModalOpen) {
+    if (isModalOpen || selectedImage) {
       document.body.style.overflow = 'hidden'
     } else {
       document.body.style.overflow = 'unset'
     }
-  }, [isModalOpen])
+  }, [isModalOpen, selectedImage])
 
   if (!images || images.length === 0) return null
 
+  const handleLoadMore = () => setVisibleCount(prev => prev + 48)
+
   return (
     <>
+      {/* ── Stop Motion Thumbnail (Trigger) ── */}
       <div 
         onClick={() => setModalOpen(true)}
         style={{
@@ -39,7 +46,7 @@ export default function StopMotionGallery({ images, interval = 200 }) {
         }}
         className="stop-motion-trigger"
       >
-        {images.map((src, i) => (
+        {images.slice(0, 100).map((src, i) => ( // Only need a subset for the cycler
           <img 
             key={src} 
             src={src} 
@@ -54,63 +61,88 @@ export default function StopMotionGallery({ images, interval = 200 }) {
             }}
           />
         ))}
-        <div style={{
-          position: 'absolute', inset: 0, 
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: 'rgba(1, 50, 83, 0.2)',
-          opacity: 0, transition: 'opacity 0.3s'
-        }}
-        onMouseEnter={e => e.currentTarget.style.opacity = 1}
-        onMouseLeave={e => e.currentTarget.style.opacity = 0}
-        >
-          <span style={{ 
-            background: 'var(--white)', padding: '0.75rem 1.75rem', borderRadius: '30px', 
-            fontFamily: 'DM Sans', fontSize: '0.85rem', fontWeight: 600, color: 'var(--blue)' 
-          }}>
-            Click to view gallery
-          </span>
+        <div className="stop-motion-overlay">
+          <span>View Archive Gallery</span>
         </div>
       </div>
 
+      {/* ── Main Gallery Modal ── */}
       <AnimatePresence>
         {isModalOpen && (
           <motion.div 
             initial={{ opacity: 0 }} 
             animate={{ opacity: 1 }} 
             exit={{ opacity: 0 }}
-            style={{ 
-              position: 'fixed', inset: 0, zIndex: 9999, 
-              background: 'var(--bg)', overflowY: 'auto', 
-              padding: '6rem 2vw',
-            }}
+            className="gallery-modal"
           >
-            <button 
-              onClick={() => setModalOpen(false)} 
-              style={{
-                position: 'fixed', top: '2rem', right: '3rem', 
-                fontSize: '2.5rem', background: 'none', border: 'none', 
-                cursor: 'pointer', zIndex: 10000, color: 'var(--ink)'
-              }}
-            >
-              ×
-            </button>
-            <div style={{ 
-              display: 'grid', 
-              gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', 
-              gap: '2rem', maxWidth: '1400px', margin: '0 auto' 
-            }}>
-              {images.map((src, i) => (
-                <motion.img 
-                  key={src} src={src} 
-                  loading="lazy"
+            {/* Modal Header */}
+            <div className="gallery-modal-header">
+              <div className="modal-header-content">
+                <span className="eyebrow">Archive Gallery</span>
+                <h2>Glimpses from the field</h2>
+              </div>
+              <button onClick={() => setModalOpen(false)} className="modal-close">×</button>
+            </div>
+
+            {/* Masonry Grid */}
+            <div className="gallery-masonry">
+              {images.slice(0, visibleCount).map((src, i) => (
+                <motion.div 
+                  key={src}
+                  className="masonry-item"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "200px" }}
-                  transition={{ delay: (i % 20) * 0.05 }}
-                  style={{ width: '100%', borderRadius: '8px', objectFit: 'cover', aspectRatio: '4/3', boxShadow: 'var(--shadow-sm)', backgroundColor: 'rgba(0,0,0,0.02)' }} 
-                />
+                  viewport={{ once: true, margin: "100px" }}
+                  transition={{ delay: (i % 12) * 0.05 }}
+                  onClick={() => setSelectedImage(src)}
+                >
+                  <img src={src} alt="Archive" loading="lazy" />
+                  <div className="masonry-hover">
+                    <span>View Large</span>
+                  </div>
+                </motion.div>
               ))}
             </div>
+
+            {/* Load More Button */}
+            {visibleCount < images.length && (
+              <div className="load-more-container">
+                <button onClick={handleLoadMore} className="btn-load-more">
+                  Explore More
+                </button>
+              </div>
+            )}
+
+            {/* Back to Top */}
+            <button 
+              className="back-to-top"
+              onClick={() => document.querySelector('.gallery-modal')?.scrollTo({ top: 0, behavior: 'smooth' })}
+            >
+              ↑ Top
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ── Lightbox Context ── */}
+      <AnimatePresence>
+        {selectedImage && (
+          <motion.div 
+            initial={{ opacity: 0 }} 
+            animate={{ opacity: 1 }} 
+            exit={{ opacity: 0 }}
+            className="lightbox-overlay"
+            onClick={() => setSelectedImage(null)}
+          >
+            <button className="lightbox-close">×</button>
+            <motion.img 
+              key={selectedImage}
+              src={selectedImage}
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+            />
           </motion.div>
         )}
       </AnimatePresence>

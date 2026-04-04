@@ -62,11 +62,41 @@
   background: var(--bg-alt); 
 }
 
-.team-section .section-header { margin-bottom: 6rem; }
+.team-section .section-header { 
+  margin-bottom: 6rem;
+  text-align: center;
+}
+
 .team-section .section-header h2 { 
   font-size: 3.5rem; 
-  margin-top: 1.5rem; 
+  margin-top: 1rem; 
   letter-spacing: -0.04em;
+  color: var(--blue);
+}
+
+.team-section-group {
+  margin-top: 4rem;
+}
+
+.team-group-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--blue);
+  margin-bottom: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.team-group-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--blue);
+  opacity: 0.2;
 }
 
 .team-grid {

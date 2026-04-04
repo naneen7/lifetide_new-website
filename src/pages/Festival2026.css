@@ -60,6 +60,8 @@
 
 /* ── Curatorial Note ──────────────────────────────────────────────────────── */
 .curatorial-note {
+  position: relative;
+  overflow: hidden;
   padding: 8rem 0;
   background: var(--white);
   border-top: 1px solid var(--border);
@@ -99,9 +101,11 @@
 
 /* ── Chapter Sections ─────────────────────────────────────────────────────── */
 .chapter-section {
+  position: relative;
   padding: 7rem 0;
   border-top: 1px solid var(--border);
   background: var(--bg);
+  overflow: hidden;
 }
 
 .chapter-section--alt { background: var(--white); }
@@ -124,7 +128,37 @@
   line-height: 1;
   font-weight: 300;
   margin-bottom: 0.25rem;
-  opacity: 0.22;
+  opacity: 0.15;
+  position: relative;
+  z-index: 2;
+}
+
+/* Chapter Background Pattern */
+.chapter-bg-pattern-wrap {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 90%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05; /* Slightly more subtle as it's full width */
+}
+
+.chapter-bg-pattern {
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: url('/Brand Pattern.svg');
+  mask-image: url('/Brand Pattern.svg');
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  background-color: currentColor; /* This picks up the ch.color style prop */
 }
 
 .chapter-sidebar .eyebrow { margin-bottom: 0.5rem; }
@@ -354,4 +388,29 @@
   .cta-actions { flex-direction: column; }
   .chapter-num-large { font-size: 6rem; }
   .festival-title { font-size: 3.2rem; }
+}
+
+/* Global Background Pattern */
+.festival-global-pattern {
+  position: fixed;
+  bottom: -5%;
+  right: -5%;
+  width: 40%;
+  height: auto;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.12;
+  filter: grayscale(1);
+}
+
+.festival-global-pattern img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .festival-global-pattern {
+    width: 60%;
+    opacity: 0.08;
+  }
 }

@@ -64,28 +64,25 @@ function Countdown() {
 // ── Photo Slideshow ────────────────────────────────────────────────────────────
 function PhotoSlideshow() {
   const images = [
-    '/home-about/_MG_9560 (Copy).JPG',
-    '/home-about/IMG_3364.JPG',
-    '/home-about/_MG_9521 (Copy).JPG',
-    '/home-about/IMG_3367.JPG',
-    '/home-about/IMG_3740.JPG',
-    '/home-about/IMG_3741.JPG',
-    '/home-about/IMG_3742.JPG',
-    '/home-about/IMG_3746.JPG',
-    '/home-about/IMG_3747.JPG',
-    '/home-about/IMG_3750.JPG',
-    '/home-about/IMG_3752.JPG',
-    '/home-about/IMG_3753.JPG',
-    '/home-about/IMG_3754.JPG',
-    '/home-about/IMG_3757.JPG',
-    '/home-about/IMG_3759.JPG',
+    '/home-about/_MG_8804 [50_].JPG',
+    '/home-about/_MG_8833 [50_].JPG',
+    '/home-about/_MG_8840 [50_].JPG',
+    '/home-about/_MG_8876 [50_].JPG',
+    '/home-about/_MG_9029 [50_].JPG',
+    '/home-about/_MG_9142 [50_].JPG',
+    '/home-about/_MG_9158 [50_].JPG',
+    '/home-about/_MG_9669 (Copy).JPG',
+    '/home-about/_MG_9670 (Copy).JPG',
+    '/home-about/_MG_9869 (Copy).JPG',
+    '/home-about/_MG_9872 (Copy).JPG',
+    '/home-about/_MG_9877 (Copy).JPG',
   ]
   const [index, setIndex] = useState(0)
 
   useEffect(() => {
     const timer = setInterval(() => {
       setIndex(prev => (prev + 1) % images.length)
-    }, 3500)
+    }, 5000) /* Slower interval for a calmer museum-like feel */
     return () => clearInterval(timer)
   }, [])
 
@@ -96,13 +93,16 @@ function PhotoSlideshow() {
           key={index}
           src={images[index]}
           alt=""
-          layoutId="about-slide"
-          initial={{ opacity: 0, scale: 1.05 }}
+          initial={{ opacity: 0, scale: 1.08 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.2, ease: "easeInOut" }}
+          exit={{ opacity: 0, scale: 0.95 }}
+          transition={{ 
+            duration: 1.8, 
+            ease: [0.22, 1, 0.36, 1], /* Custom smooth cubic-bezier */
+            opacity: { duration: 1.5 }
+          }}
           className="slideshow-img"
-          style={{ position: 'absolute' }}
+          style={{ position: 'absolute', top: 0, left: 0 }}
         />
       </AnimatePresence>
     </div>
@@ -123,8 +123,8 @@ const chapters = [
     num: '02',
     title: 'How Do We Restore Water Through Nature?',
     date: 'Sat 11 April · 4–6 PM',
-    location: 'Puttenahalli Kere, Yelahanka',
-    desc: 'An interactive workshop on bioremediation and decentralised wastewater treatment. Explore EcoSTP, DTS, SBT, Johkasou and more.',
+    location: 'Online',
+    desc: 'An interactive workshop on bioremediation and decentralised wastewater treatment. Explore EcoSTP, DTS, Soil Bio Technology, Johkasou and more.',
     color: '#6B9068',
   },
   {
@@ -139,7 +139,7 @@ const chapters = [
     num: '04',
     title: 'Water, In Motion — Film Festival',
     date: 'Sun 19 April · 10 AM–7 PM',
-    location: 'Bangalore Design Centre, Church St',
+    location: 'To be announced',
     desc: 'A curated film festival that listens to water, land and each other — opening space for reflection, dialogue and collective imagination.',
     color: '#013253',
   },
@@ -197,28 +197,6 @@ export default function Home() {
                 Learn about us
               </Link>
             </motion.div>
-          </motion.div>
-
-          {/* Info box */}
-          <motion.div
-            className="hero-info-box"
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="info-box-inner">
-              <span className="eyebrow eyebrow--blue">Water Festival 2026</span>
-              <p className="info-dates">4 – 19 April 2026</p>
-              <p className="info-location">Puttenahalli Kere & Church Street<br />Bangalore, India</p>
-              <div className="info-chapters">
-                {chapters.map(ch => (
-                  <div key={ch.num} className="info-chapter-row">
-                    <span className="info-ch-num" style={{ color: ch.color }}>{ch.num}</span>
-                    <span className="info-ch-title">{ch.title}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
           </motion.div>
         </motion.div>
 

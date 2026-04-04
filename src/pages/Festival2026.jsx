@@ -22,16 +22,15 @@ const chapters = [
       `Lifetide invites local communities, children, and neighbourhood residents to join us for a lake walk with the "Rail Water Man," Ajay Singh. Together, we will explore the past, present, and future of the lake.`,
       `We invite you to bring and share your images, videos, and lived experiences as we collectively engage with water, biodiversity, and the lake through maps, photographs, and films.`,
     ],
-    media: { type: 'video', url: '/festival2026/PXL_20260310_015111389~2.mp4' }
   },
   {
     id: 'chapter2',
     num: '02',
     title: 'How Do We Restore Water Through Nature-Based Systems?',
-    lead: 'Leone Louis',
+    lead: 'Simar Kohli',
     date: 'Saturday, 11 April 2026',
     time: '4:00 – 6:00 PM',
-    location: 'Puttenahalli Kere, Yelahanka',
+    location: 'Online',
     color: '#6B9068',
     body: [
       `An interactive workshop introducing bioremediation and decentralised wastewater treatment systems. Participants will explore different technologies and collaboratively envision sustainable ways to manage sewage at source.`,
@@ -40,10 +39,9 @@ const chapters = [
     workshops: [
       { name: 'EcoSTP', desc: 'Ecological sewage treatment plants' },
       { name: 'DTS', desc: 'Decentralised treatment systems' },
-      { name: 'SBT', desc: 'Sequential batch treatment' },
+      { name: 'SBT', desc: 'Soil Bio Technology' },
       { name: 'Johkasou', desc: 'Prefab STP designed by Japanese Government' },
     ],
-    media: { type: 'video', url: '/festival2026/PXL_20250810_083118842.mp4' }
   },
   {
     id: 'chapter3',
@@ -64,7 +62,6 @@ const chapters = [
       { name: 'Moving Image', desc: 'Experimental animation workshop: approaching water through time and image.' },
       { name: 'Clay Workshop', desc: 'Engages with water through touch and material, showing how water shapes and is held within the earth.' },
     ],
-    media: { type: 'image', url: '/festival2026/PXL_20250227_084332322.jpg' }
   },
   {
     id: 'chapter4',
@@ -73,13 +70,12 @@ const chapters = [
     lead: 'Gayathry Sreejith & Aditya Verma',
     date: 'Sunday, 19 April 2026',
     time: '10:00 AM – 7:00 PM',
-    location: 'Bangalore Design Centre, Church Street',
+    location: 'To be announced',
     color: '#013253',
     body: [
       `The film festival tries to engage with water as a lived, everyday reality, rather than a distant crisis. The film festival is all about listening — to water, to land and to each other.`,
       `It recognises that environmental challenges are deeply intertwined with memory, culture and lived experience. The film screenings invite space for reflections, dialogue and participation.`,
     ],
-    media: { type: 'video', url: '/festival2026/PXL_20260327_124311759.mp4' }
   },
 ]
 
@@ -120,7 +116,6 @@ export default function Festival2026() {
               perspectives. 4 – 19 April 2026 · Bangalore.
             </p>
             <div className="festival-hero-actions">
-              <a href="#chapter1" className="btn-primary">Explore Chapters</a>
               <Link to="/contact" className="btn-outline">Collaborate with Us</Link>
             </div>
           </motion.div>
@@ -129,7 +124,10 @@ export default function Festival2026() {
 
       {/* ── Curatorial Note ────────────────────────────────────────────────── */}
       <section className="curatorial-note">
-        <div className="container">
+        <div className="chapter-bg-pattern-wrap" style={{ color: 'rgba(1, 50, 83, 0.4)' }}>
+          <img src="/Brand Pattern.svg" alt="" className="chapter-bg-pattern" />
+        </div>
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="curatorial-inner">
             <motion.div
               className="curatorial-sidebar"
@@ -173,9 +171,7 @@ export default function Festival2026() {
                 children — the young elders — share their wisdom on caring for resources that belong
                 to their future.
               </p>
-              <div className="curatorial-media">
-                <img src="/festival2026/PXL_20251018_121844547.PORTRAIT.jpg" alt="Curatorial contextual image" loading="lazy" />
-              </div>
+              {/* Media removed - replaced by subtle background pattern */}
             </motion.div>
           </div>
         </div>
@@ -188,6 +184,9 @@ export default function Festival2026() {
           id={ch.id}
           className={`chapter-section ${i % 2 === 1 ? 'chapter-section--alt' : ''}`}
         >
+          <div className="chapter-bg-pattern-wrap" style={{ color: ch.color }}>
+            <img src="/Brand Pattern.svg" alt="" className="chapter-bg-pattern" />
+          </div>
           <div className="container">
             <div className="chapter-inner">
               <motion.div
@@ -223,21 +222,6 @@ export default function Festival2026() {
               >
                 {ch.body.map((p, j) => <p key={j}>{p}</p>)}
 
-                {ch.media && (
-                  <motion.div 
-                    className="chapter-media"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                  >
-                    {ch.media.type === 'video' ? (
-                      <video src={ch.media.url} autoPlay loop muted playsInline />
-                    ) : (
-                      <img src={ch.media.url} alt="" loading="lazy" />
-                    )}
-                  </motion.div>
-                )}
 
                 {ch.workshops && (
                   <div className="workshops-grid">
@@ -301,6 +285,11 @@ export default function Festival2026() {
           </motion.div>
         </div>
       </section>
+
+      {/* Global Pattern Background */}
+      <div className="festival-global-pattern">
+        <img src="/Brand Pattern.svg" alt="" />
+      </div>
     </>
   )
 }

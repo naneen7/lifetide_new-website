@@ -13,25 +13,7 @@ const options = [
 
 export default function Contact() {
   const [selected, setSelected] = useState('')
-  const [state, handleSubmitFormspree] = useForm('mnjogqwr');
-
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    
-    const formData = new FormData(e.currentTarget)
-    const payload = Object.fromEntries(formData.entries())
-
-    // 1. Local development save to CSV in background
-    fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).catch(console.error)
-
-    // 2. Official Formspree submission using the hook's handler
-    // We call it synchronously to ensure the event context is preserved
-    handleSubmitFormspree(e)
-  }
+  const [state, handleSubmit] = useForm('xqegyvbl');
 
   return (
     <>
@@ -73,7 +55,7 @@ export default function Contact() {
                 <motion.div className="form-success"
                   initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }}
                 >
-                  <img src="/Logo.svg" alt="Lifetide" style={{ width: 80, margin: '0 auto 1.5rem auto', display: 'block' }} />
+                  <img src="/Logo.svg" alt="Lifetide" className="success-logo" />
                   <h3>Thank you for reaching out.</h3>
                   <p>We'll be in touch soon. Every connection matters.</p>
                 </motion.div>
